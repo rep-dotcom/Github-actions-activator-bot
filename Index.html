@@ -1,0 +1,203 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report System - Violation Channel</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 40px 30px;
+            max-width: 750px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+        }
+        h1 { color: #fff; font-size: 26px; margin-bottom: 5px; }
+        .subtitle { color: #aaa; font-size: 14px; margin-bottom: 25px; line-height: 1.8; }
+        .btn {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            border: none;
+            padding: 16px 40px;
+            border-radius: 60px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 8px 25px rgba(245, 87, 108, 0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn:hover { transform: translateY(-3px) scale(1.02); }
+        .counter { color: #ccc; font-size: 16px; margin-top: 25px; padding: 10px; background: rgba(255,255,255,0.05); border-radius: 20px; }
+        .counter span { color: #f5576c; font-weight: bold; }
+        .footer { margin-top: 20px; color: #666; font-size: 11px; }
+        .badge { display: inline-block; background: rgba(245, 87, 108, 0.2); padding: 4px 14px; border-radius: 30px; color: #f5576c; font-size: 12px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="badge">⚡ 50 Reports Ready</div>
+    <h1>🚨 Report Violation Channel</h1>
+    <p class="subtitle">
+        Each click generates a unique report with random combination of 50 subjects & texts.<br>
+        <span style="color: #888;">📧 Email via default app</span>
+    </p>
+    <button class="btn" id="sendBtn"><span>📧</span> Send Report</button>
+    <div class="counter">Report <span id="reportNum">1</span> of 50</div>
+    <div class="footer">⚙️ All reports are based on public channel information</div>
+</div>
+
+<script>
+const subjects = [
+    "Urgent Report: Illegal Activity by @Tavileh_Kh1 - Doxxing Users",
+    "Emergency Request: Ban @Tavileh_Kh1 & @Tafarojgah_Khodadost0",
+    "Privacy Violation Report: @Tavileh_Kh1 Exposing Personal Info",
+    "Hate Speech & Violence Promotion by @Tavileh_Kh1",
+    "Take Down Request: Bot @EOSWJJ1BOT Supporting Abusive Channel",
+    "Report: Phone Numbers Exposed by @Tavileh_Kh1",
+    "Security Threat: @Tavileh_Kh1 Endangering Telegram Users",
+    "Complete Shutdown Request: @Tavileh_Kh1 Network",
+    "Report: Sabotage Activities by @Tavileh_Kh1",
+    "Telegram TOS Violation: @Tavileh_Kh1 & Backup Channel",
+    "Harassment & Threats Report: @Tavileh_Kh1",
+    "Immediate Action Required: @Tavileh_Kh1",
+    "Identity Theft & Scam Report: @Tavileh_Kh1",
+    "Anti-Security Activities: @Tavileh_Kh1 Network",
+    "Ban Request: Bot @EOSWJJ1BOT Enabling Abuse",
+    "Leaked Confidential Data by @Tavileh_Kh1",
+    "Users' Lives at Risk Due to @Tavileh_Kh1",
+    "Investigation Request: @Tavileh_Kh1 Violations",
+    "Inciting Illegal Acts by @Tavileh_Kh1",
+    "Repeated TOS Violations by @Tavileh_Kh1",
+    "Espionage Activities Report: @Tavileh_Kh1",
+    "Permanent Ban Request: @Tavileh_Kh1",
+    "Blasphemy & Hate Content by @Tavileh_Kh1",
+    "Cyberbullying Report: @Tavileh_Kh1",
+    "Coordinated Harassment via @Tavileh_Kh1 & Bot",
+    "Child Safety Threat by @Tavileh_Kh1",
+    "Report: Doxxing Campaign by @Tavileh_Kh1",
+    "Impersonation & Fraud by @Tavileh_Kh1",
+    "Dangerous Propaganda by @Tavileh_Kh1",
+    "Request: Ban Bot Network Supporting @Tavileh_Kh1",
+    "Misinformation Spread by @Tavileh_Kh1",
+    "Psychological Harassment Report: @Tavileh_Kh1",
+    "Organized Crime Activity by @Tavileh_Kh1",
+    "Report: Inciting Hatred by @Tavileh_Kh1",
+    "Emergency: Block @Tavileh_Kh1 & All Backups",
+    "Cyber Stalking via @Tavileh_Kh1",
+    "Threat to National Security by @Tavileh_Kh1",
+    "Report: Blackmail Attempts by @Tavileh_Kh1",
+    "Abusive Content Distribution by @Tavileh_Kh1",
+    "Urgent: @Tavileh_Kh1 Targeting Critics",
+    "Privacy Invasion by @Tavileh_Kh1 Network",
+    "Report: Coordinated Attacks via @Tavileh_Kh1",
+    "Request: Permanent Suspension of @Tavileh_Kh1",
+    "Dangerous Content Alert: @Tavileh_Kh1",
+    "Intimidation & Threats by @Tavileh_Kh1",
+    "Report: Bot @EOSWJJ1BOT Circumventing Bans",
+    "Social Media Manipulation by @Tavileh_Kh1",
+    "Request: Investigate @Tavileh_Kh1 Activities",
+    "Users' Safety at Risk: @Tavileh_Kh1",
+    "Final Warning Report: @Tavileh_Kh1 Network"
+];
+
+const evidenceList = [
+    "https://t.me/Tavileh_Kh1/332?single",
+    "https://t.me/Tavileh_Kh1/325",
+    "https://t.me/Tavileh_Kh1/306?single",
+    "https://t.me/Tavileh_Kh1/286",
+    "https://t.me/Tavileh_Kh1/226",
+    "https://t.me/Tavileh_Kh1/217"
+];
+
+const baseTexts = [
+    "Channel @Tavileh_Kh1 and its backup @Tafarojgah_Khodadost0, supported by bot @EOSWJJ1BOT, are actively doxxing users who criticize the Iranian regime. This violates Telegram's privacy policies.",
+    "@Tavileh_Kh1 is a hostile channel that exposes personal phone numbers of critics. This creates serious safety risks.",
+    "This channel promotes violence against political dissidents and shares private information. @Tafarojgah_Khodadost0 serves as backup.",
+    "@Tavileh_Kh1 has been banned multiple times but reappears within minutes using new links from @EOSWJJ1BOT.",
+    "Users' lives are in danger due to doxxing by @Tavileh_Kh1. The channel targets anyone speaking against the Iranian regime.",
+    "@Tavileh_Kh1 and its backup channel are spreading propaganda for the IRGC while intimidating opponents.",
+    "The bot @EOSWJJ1BOT provides new channel addresses after each ban, enabling continuous harassment.",
+    "@Tavileh_Kh1 publishes private information of journalists and activists. This violates Telegram's Terms of Service.",
+    "Coordinated attacks by @Tavileh_Kh1 include threats, doxxing, and spreading false accusations.",
+    "@Tavileh_Kh1 operates as a cyberbullying platform targeting Iranian dissidents.",
+    "This channel encourages violence against protesters and shares their personal details.",
+    "@Tavileh_Kh1 violates Telegram's policies on hate speech, doxxing, and incitement to violence.",
+    "The operator of @Tavileh_Kh1 uses fake identities and bots to harass users.",
+    "@Tavileh_Kh1 is a known channel for leaking confidential information of Iranian citizens.",
+    "This network includes @Tavileh_Kh1, @Tafarojgah_Khodadost0, and bot @EOSWJJ1BOT. All are used for harassment.",
+    "@Tavileh_Kh1 spreads misinformation and incites hatred against minority groups.",
+    "The backup channel @Tafarojgah_Khodadost0 reposts content from @Tavileh_Kh1 to avoid bans.",
+    "@Tavileh_Kh1 shares screenshots of private conversations without consent.",
+    "Bot @EOSWJJ1BOT is specifically designed to provide new URLs when @Tavileh_Kh1 gets banned.",
+    "This channel threatens users with doxxing if they speak against the Iranian government.",
+    "@Tavileh_Kh1 publishes home addresses and workplace details of its targets.",
+    "The channel and its backup have over 3,700 combined subscribers who are exposed to harmful content.",
+    "@Tavileh_Kh1's operator deletes evidence before reporting, but archives prove the violations.",
+    "This network operates like a vigilante group, targeting political opponents.",
+    "@Tavileh_Kh1 encourages Telegram users to report and harass critics.",
+    "The channel's content includes death threats and intimidation tactics.",
+    "@Tafarojgah_Khodadost0 was created specifically to bypass previous bans.",
+    "@Tavileh_Kh1 publishes fake evidence to justify its harassment campaigns.",
+    "This channel's activities pose a direct threat to the safety of Iranian activists.",
+    "Bot @EOSWJJ1BOT automates the process of sharing new channel links after each takedown.",
+    "@Tavileh_Kh1 operates with impunity despite multiple reports.",
+    "The channel's admin actively searches groups for critics to doxx.",
+    "@Tavileh_Kh1 uses emotional manipulation and threats to silence opposition.",
+    "This is not just a channel but an organized harassment network.",
+    "@Tavileh_Kh1's content incites real-world violence against journalists.",
+    "The backup channel @Tafarojgah_Khodadost0 is used to store evidence of doxxing.",
+    "@Tavileh_Kh1 shares false accusations to ruin reputations.",
+    "The bot @EOSWJJ1BOT makes it impossible to permanently remove this network.",
+    "@Tavileh_Kh1 targets women activists with sexual harassment threats.",
+    "This channel publishes personal photos without consent.",
+    "The network operates like a digital militia for the IRGC.",
+    "@Tavileh_Kh1 shares links to malware and phishing sites as 'evidence.'",
+    "Many victims have left Telegram due to threats from this channel.",
+    "@Tafarojgah_Khodadost0 has 1,656 subscribers who are exposed to doxxing content.",
+    "The channel's operator uses multiple phone numbers to evade detection.",
+    "@Tavileh_Kh1 encourages mob harassment of its targets.",
+    "This network is a textbook case of coordinated online harassment.",
+    "The bot @EOSWJJ1BOT sends new addresses to subscribers automatically.",
+    "@Tavileh_Kh1 has been reported over 50 times but continues operating.",
+    "Final report: This channel and its network must be permanently removed to protect Telegram users."
+];
+
+const bodies = baseTexts.map(text => {
+    const shuffled = [...evidenceList].sort(() => Math.random() - 0.5);
+    const selected = shuffled.slice(0, 3).join(' , ');
+    return `${text}\n\nEvidence: ${selected}\n\nRequest: Permanent ban of both channels, the bot, and associated accounts to protect user safety.`;
+});
+
+let reportIndex = 0;
+function getRandomItem(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+document.getElementById("sendBtn").addEventListener("click", function() {
+    const subject = getRandomItem(subjects);
+    const body = getRandomItem(bodies);
+    const mailtoLink = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailtoLink;
+    reportIndex = (reportIndex % 50) + 1;
+    document.getElementById("reportNum").textContent = reportIndex;
+});
+</script>
+</body>
+</html>
+```
